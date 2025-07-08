@@ -34,4 +34,36 @@ from
 ```
 서버는 대기하고 만약 여러 컴퓨터로 요청을 넣으면 커넥션풀이 고갈되어 서버가 응답 불가 상태가 된다.
 
+## 해결
 
+문제의 원인은 유저가 입력한 값이 곧바로 PathBuilder로 들어가 그대로 쿼리가 된다는 것인데 이를 막기위한 방법으로는 화이트 리스트가 있다.
+ENUM 타입으로 설정해 안전한, 실제 존재하는 컬럼으로만 정렬되도록 수정한다.
+
+```java
+@Getter
+@AllArgsConstructor
+public enum ReservationSortType {
+    SN(QReservationHistory.reservationHistory.sn),
+    CREATEDAT(QReservationHistory.reservationHistory.createdAt),
+    STRTDT(QReservationHistory.reservationHistory.strtDt);
+
+    private final Expression<? extends Comparable> path;
+}
+```
+```java
+@Getter
+@AllArgsConstructor
+public enum SortDirection {
+    ASC(Order.ASC),
+    DESC(Order.DESC);
+
+    private final Order querydslOrder;
+}
+```
+```java
+Pageable pageable = requestDTO.getPageable();
+    OrderSpecifier<?> orderSpecifier = new OrderSpecifier<>(
+            requestDTO.getSortDir().getQuerydslOrder(),
+             requestDTO.getSortBy().getPath());
+```
+이렇게 해서 취약점을 보완할 수 있다.
