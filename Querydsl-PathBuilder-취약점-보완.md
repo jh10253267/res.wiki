@@ -4,7 +4,7 @@ Querydsl에서 동적 정렬을 구현하기 위해 PathBuilder와 OrderSpecifie
 그러나 해당 방식은 취약점이 있는 방식이다.
 [Querydsl 취약점](https://osv.dev/vulnerability/GHSA-6q3q-6v5j-h6vg)
 
-## 시나리오
+## HQL Injection 시나리오
 
 ```java
 private OrderSpecifier<?> createOrderSpecifier(Pageable pageable) {
