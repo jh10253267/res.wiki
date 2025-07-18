@@ -1,4 +1,4 @@
-Welcome to the Studio reservation wiki!
+## 트러블 슈팅
 
 * [CI/CD 파이프라인](https://github.com/jh10253267/res/wiki/CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)  
 * [Querydsl PathBuilder 취약점 보완](https://github.com/jh10253267/res/wiki/Querydsl-PathBuilder-%EC%B7%A8%EC%95%BD%EC%A0%90-%EB%B3%B4%EC%99%84)  
