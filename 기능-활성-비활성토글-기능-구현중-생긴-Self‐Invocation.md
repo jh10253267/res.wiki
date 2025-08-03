@@ -63,7 +63,7 @@ public ReservationResponseDTO reserveSelfPhoto(Long roomCd, ReservationRequestDT
 public ReservationResponseDTO reserve(Long roomCd, ReservationRequestDTO reservationRequestDTO) {
 	Room room = roomRepository.findById(roomCd).orElseThrow();
 	if(room.getRoomType() == RoomType.SELF) {
-		checkFeatureEnabled(); // 예외 반환
+		checkFeatureEnabled();
 	}
 	return getReservationResponseDTO(roomCd, reservationRequestDTO);
 }
